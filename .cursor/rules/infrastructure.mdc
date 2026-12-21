@@ -1,0 +1,13 @@
+---
+description: How this API sits behind the Next.js site, and where public content is stored.
+alwaysApply: true
+---
+
+# Infrastructure
+
+Read `docs/infrastructure.md` before changing auth, the public content tables, or anything the browser calls directly.
+
+- The browser session is an httpOnly cookie on the Next.js origin. This API sees it as a Bearer token added by the `/api/v3` proxy.
+- `NATEE_SIGNED_IN` is not a credential.
+- Projects, work, education, and site copy that the public pages render are Supabase rows written by the Next.js admin routes.
+- Do not write secrets into `docs/`.
